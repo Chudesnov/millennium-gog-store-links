@@ -1,8 +1,7 @@
 /* Laid out like Steam's own "Buy <game>" box, in GOG's purple. */
 .gog-card {
-  position: relative;
   margin-bottom: 32px;
-  padding: 16px 16px 42px;
+  padding: 16px;
   border-radius: 4px;
   background: linear-gradient(-60deg, rgba(178, 74, 190, 0.6) 5%, rgba(86, 36, 94, 0.6) 95%);
   color: #fff;
@@ -10,11 +9,11 @@
 }
 
 .gog-card-bar {
-  position: absolute;
-  right: 16px;
-  bottom: -17px;
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap; /* for phones */
+  gap: 0 8px;
+  width: fit-content;
+  margin: 23px 0 -33px auto; /* hangs over the card's bottom edge */
   padding: 2px;
   border-radius: 2px;
   background: #000;
@@ -39,11 +38,13 @@
 }
 
 .gog-card a.gog-card-link {
+  flex-grow: 1;
   padding: 0 15px;
   border-radius: 1px;
   background: linear-gradient(#a637ae 5%, #7f2a87 95%);
   color: #fff;
   font-size: 15px;
+  text-align: center;
 }
 
 .gog-card a.gog-card-link:hover {
