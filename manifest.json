@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "DRM-free on GOG for Steam",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shows a link and the price on Steam store pages when the game is also sold DRM-free on GOG.",
   "host_permissions": [
     "https://gamesdb.gog.com/*",

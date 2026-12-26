@@ -8,7 +8,6 @@
 // @inject-into     content
 // @noframes
 // @grant           GM.xmlHttpRequest
-// @grant           GM.addStyle
 // @connect         gamesdb.gog.com
 // @connect         catalog.gog.com
 // @connect         api.gog.com
