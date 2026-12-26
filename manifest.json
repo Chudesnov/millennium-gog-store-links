@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "DRM-free on GOG for Steam",
+  "version": "1.1.0",
+  "description": "Shows a link and the price on Steam store pages when the game is also sold DRM-free on GOG.",
+  "host_permissions": [
+    "https://gamesdb.gog.com/*",
+    "https://catalog.gog.com/*",
+    "https://api.gog.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://store.steampowered.com/app/*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "minimum_chrome_version": "121",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "steam-alt-store-links@chudesnov.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["browsingActivity"] }
+    }
+  }
+}
