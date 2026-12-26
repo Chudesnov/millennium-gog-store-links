@@ -1,11 +1,11 @@
 const TEXTS = {
-  en: { buy: 'Buy {game} DRM-free on GOG', open: 'Open on GOG' },
-  ru: { buy: 'Купить {game} на GOG без DRM', open: 'Открыть на GOG' },
-  de: { buy: '{game} DRM-frei auf GOG kaufen', open: 'Auf GOG öffnen' },
-  pl: { buy: 'Kup {game} bez DRM na GOG', open: 'Otwórz na GOG' },
-  fr: { buy: 'Acheter {game} sans DRM sur GOG', open: 'Ouvrir sur GOG' },
-  es: { buy: 'Comprar {game} sin DRM en GOG', open: 'Abrir en GOG' },
-  zh: { buy: '在 GOG 购买无 DRM 的 {game}', open: '在 GOG 打开' },
+  en: { title: 'Buy {game}', drmFree: 'DRM-free', buy: 'Buy on GOG' },
+  ru: { title: 'Купить {game}', drmFree: 'Без DRM', buy: 'Купить на GOG' },
+  de: { title: '{game} kaufen', drmFree: 'DRM-frei', buy: 'Auf GOG kaufen' },
+  pl: { title: 'Kup {game}', drmFree: 'Bez DRM', buy: 'Kup na GOG' },
+  fr: { title: 'Acheter {game}', drmFree: 'Sans DRM', buy: 'Acheter sur GOG' },
+  es: { title: 'Comprar {game}', drmFree: 'Sin DRM', buy: 'Comprar en GOG' },
+  zh: { title: '购买 {game}', drmFree: '无 DRM', buy: '在 GOG 购买' },
 };
 
 function element(tag, className, ...children) {
@@ -18,6 +18,7 @@ function element(tag, className, ...children) {
 function createCard({ title, url, currency, basePrice, finalPrice }) {
   const pageLang = document.documentElement.lang.slice(0, 2);
   const lang = pageLang in TEXTS ? pageLang : 'en';
+  const text = TEXTS[lang];
   const { format } = new Intl.NumberFormat(lang, { style: 'currency', currency });
 
   const bar = element('div', 'gog-card-bar');
@@ -27,13 +28,14 @@ function createCard({ title, url, currency, basePrice, finalPrice }) {
       element('s', 'gog-card-base-price', format(basePrice)),
     );
   }
-  const link = element('a', 'gog-card-link', TEXTS[lang].open);
+  const link = element('a', 'gog-card-link', text.buy);
   link.href = url.replace('/en/', `/${lang}/`);
   // Inside the Steam client, open the link in the system browser.
   if (navigator.userAgent.includes('Valve Steam')) link.href = `steam://openurl_external/${link.href}`;
   bar.append(element('span', 'gog-card-price', format(finalPrice)), link);
 
-  const card = element('div', 'gog-card', TEXTS[lang].buy.replace('{game}', () => title), bar);
+  const flag = element('div', 'gog-card-flag', text.drmFree);
+  const card = element('div', 'gog-card', flag, text.title.replace('{game}', () => title), bar);
   card.lang = lang;
   return card;
 }

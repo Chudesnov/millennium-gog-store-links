@@ -1,11 +1,25 @@
 /* Laid out like Steam's own "Buy <game>" box, in GOG's purple. */
 .gog-card {
+  position: relative;
   margin-bottom: 32px;
   padding: 16px;
   border-radius: 4px;
   background: linear-gradient(-60deg, rgba(178, 74, 190, 0.6) 5%, rgba(86, 36, 94, 0.6) 95%);
   color: #fff;
   font: 21px/24px "Motiva Sans", sans-serif;
+}
+
+/* Like Steam's "In library" label. */
+.gog-card-flag {
+  position: absolute;
+  top: -9px;
+  left: -6px;
+  padding: 0 6px;
+  background: linear-gradient(to right, #c65bd0 5%, #7b237f 60%);
+  box-shadow: 1px 1px 2px #000;
+  font-size: 10px;
+  line-height: 18px;
+  text-transform: uppercase;
 }
 
 .gog-card-bar {

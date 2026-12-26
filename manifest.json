@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "DRM-free on GOG for Steam",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Shows a link and the price on Steam store pages when the game is also sold DRM-free on GOG.",
   "host_permissions": [
     "https://gamesdb.gog.com/*",
@@ -22,7 +22,7 @@
   "minimum_chrome_version": "121",
   "browser_specific_settings": {
     "gecko": {
-      "id": "steam-gog-links@chudesnov.github.io",
+      "id": "steam-alt-store-links@chudesnov.github.io",
       "strict_min_version": "140.0",
       "data_collection_permissions": { "required": ["browsingActivity"] }
     }

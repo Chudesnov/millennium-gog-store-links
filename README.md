@@ -13,7 +13,7 @@ Clone or download this repository first.
 - **Chrome 121+**: open `chrome://extensions`, turn on Developer mode, click "Load unpacked" and select the folder.
 - **Firefox 140+**: open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on" and select `manifest.json`. It stays until Firefox restarts.
 - **Steam client** (not tested yet): install [Millennium](https://steambrew.app) and the [Extendium](https://github.com/BossSloth/Extendium) plugin. In Extendium's extensions manager, click "Advanced extension management", turn on Developer mode, click "Load unpacked" and select the folder.
-- **iPhone, iPad and other userscript managers**: install [Userscripts](https://apps.apple.com/app/userscripts/id1463298887), turn it on in Settings → Safari → Extensions and allow it on `steampowered.com` and `gog.com`. Open [the script](https://raw.githubusercontent.com/Chudesnov/millennium-gog-store-links/main/userscript/steam-gog.user.js) in Safari and install it from the Userscripts menu.
+- **iPhone, iPad and other userscript managers**: install [Userscripts](https://apps.apple.com/app/userscripts/id1463298887), turn it on in Settings → Safari → Extensions and allow it on `steampowered.com` and `gog.com`. Open [the script](https://raw.githubusercontent.com/Chudesnov/steam-alt-store-links/main/userscript/steam-alt-store-links.user.js) in Safari and install it from the Userscripts menu.
 
 ## How it works
 
